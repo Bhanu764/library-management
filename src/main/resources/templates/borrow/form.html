@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Issue Book - LMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar('borrow')}"></div>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Issue Book</h1>
+    </div>
+
+    <div class="card">
+        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/borrow/issue}" method="post" class="stack-form">
+            <div class="form-group">
+                <label>Book</label>
+                <select name="bookId" required>
+                    <option value="">-- Select a book --</option>
+                    <option th:each="b : ${books}" th:value="${b.id}"
+                            th:text="${b.title} + ' (' + ${b.availableCopies} + ' available)'"
+                            th:disabled="${b.availableCopies <= 0}"></option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Member</label>
+                <select name="memberId" required>
+                    <option value="">-- Select a member --</option>
+                    <option th:each="m : ${members}" th:value="${m.id}" th:text="${m.name}"></option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-accent">Issue Book</button>
+            <a th:href="@{/borrow}" class="btn" style="background:#aab2b6;">Cancel</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

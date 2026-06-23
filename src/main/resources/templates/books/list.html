@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Books - LMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar('books')}"></div>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Books</h1>
+        <a th:href="@{/books/new}" class="btn btn-accent">+ Add Book</a>
+    </div>
+
+    <form th:action="@{/books}" method="get" class="search-bar">
+        <input type="text" name="keyword" placeholder="Search by title, author, or category..." th:value="${keyword}">
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    <div class="card">
+        <table th:if="${!books.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Category</th>
+                <th>Available / Total</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}">
+                <td th:text="${book.title}"></td>
+                <td th:text="${book.author}"></td>
+                <td th:text="${book.isbn}"></td>
+                <td th:text="${book.category}"></td>
+                <td>
+                    <span th:text="${book.availableCopies} + ' / ' + ${book.totalCopies}"
+                          th:class="${book.availableCopies > 0} ? 'badge badge-success' : 'badge badge-danger'"></span>
+                </td>
+                <td>
+                    <a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn btn-sm">Edit</a>
+                    <a th:href="@{/books/delete/{id}(id=${book.id})}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this book?');">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div th:if="${books.isEmpty()}" class="empty-state">No books found.</div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Member Form - LMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar('members')}"></div>
+
+<div class="container">
+    <div class="page-header">
+        <h1 th:text="${member.id == null} ? 'Add Member' : 'Edit Member'">Add Member</h1>
+    </div>
+
+    <div class="card">
+        <form th:action="@{/members/save}" th:object="${member}" method="post" class="stack-form">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" th:field="*{name}">
+                <div class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text" th:field="*{email}">
+                <div class="error-text" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" th:field="*{phone}">
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea th:field="*{address}" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-accent">Save</button>
+            <a th:href="@{/members}" class="btn" style="background:#aab2b6;">Cancel</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

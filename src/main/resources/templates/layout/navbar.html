@@ -1,0 +1,12 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="navbar(active)" class="navbar">
+    <div class="brand">📚 Library Management System</div>
+    <nav>
+        <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+        <a th:href="@{/books}" th:classappend="${active == 'books'} ? 'active'">Books</a>
+        <a th:href="@{/members}" th:classappend="${active == 'members'} ? 'active'">Members</a>
+        <a th:href="@{/borrow}" th:classappend="${active == 'borrow'} ? 'active'">Borrow / Return</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="link-btn">Logout</button>
+        </form>
+    </nav>
+</div>

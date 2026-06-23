@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Members - LMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar('members')}"></div>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Members</h1>
+        <a th:href="@{/members/new}" class="btn btn-accent">+ Add Member</a>
+    </div>
+
+    <form th:action="@{/members}" method="get" class="search-bar">
+        <input type="text" name="keyword" placeholder="Search by name or email..." th:value="${keyword}">
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    <div class="card">
+        <table th:if="${!members.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="member : ${members}">
+                <td th:text="${member.name}"></td>
+                <td th:text="${member.email}"></td>
+                <td th:text="${member.phone}"></td>
+                <td th:text="${member.address}"></td>
+                <td>
+                    <a th:href="@{/members/edit/{id}(id=${member.id})}" class="btn btn-sm">Edit</a>
+                    <a th:href="@{/members/delete/{id}(id=${member.id})}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this member?');">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div th:if="${members.isEmpty()}" class="empty-state">No members found.</div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Borrow Records - LMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar('borrow')}"></div>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Borrow / Return Records</h1>
+        <a th:href="@{/borrow/new}" class="btn btn-accent">+ Issue Book</a>
+    </div>
+
+    <div class="card">
+        <table th:if="${!records.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${records}">
+                <td th:text="${r.book.title}"></td>
+                <td th:text="${r.member.name}"></td>
+                <td th:text="${r.borrowDate}"></td>
+                <td th:text="${r.dueDate}"></td>
+                <td th:text="${r.returnDate} ?: '-'"></td>
+                <td>
+                    <span th:if="${r.status.name() == 'BORROWED'}" class="badge badge-warning">Borrowed</span>
+                    <span th:if="${r.status.name() == 'RETURNED'}" class="badge badge-success">Returned</span>
+                    <span th:if="${r.status.name() == 'OVERDUE'}" class="badge badge-danger">Overdue</span>
+                </td>
+                <td>
+                    <a th:if="${r.status.name() != 'RETURNED'}" th:href="@{/borrow/return/{id}(id=${r.id})}"
+                       class="btn btn-sm">Mark Returned</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div th:if="${records.isEmpty()}" class="empty-state">No borrow records yet.</div>
+    </div>
+</div>
+</body>
+</html>
